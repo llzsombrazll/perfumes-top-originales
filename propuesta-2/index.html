@@ -787,6 +787,18 @@ h1 em,h2 em,h2 em[style],.find h2 em{font-style:normal;color:var(--mut)!importan
 .w4v.on .vis.checks span:nth-child(2){animation-delay:.1s}.w4v.on .vis.checks span:nth-child(3){animation-delay:.2s}.w4v.on .vis.checks span:nth-child(4){animation-delay:.3s}
 .w4cap{position:relative;margin:auto 0 0;padding:22px 26px;font-size:16px;color:#cfcac7;box-shadow:0 -1px 0 #2a2725;min-height:86px}
 @media(max-width:900px){.why4{grid-template-columns:1fr}.w4-stage{min-height:380px;order:2}.w4i{padding:16px}.w4i b{font-size:19px}}
+
+/* packs */
+.pk{background:#1D1A18;box-shadow:0 0 0 1px #2a2725;border-radius:20px}
+.pk:hover{box-shadow:0 0 0 1px #5a5553,0 24px 50px rgba(0,0,0,.5)}
+.pk-imgs .ph{border-radius:12px}
+.pk-b h3{font-weight:400;letter-spacing:-.035em;font-size:30px}
+.pk-b p.muted{color:#b5afac!important}
+.pk-b ul{color:#b5afac}
+.pk-b li{box-shadow:0 1px 0 #2a2725}
+.pk-b li .price{color:var(--bone);font-weight:400}
+.pk-b .tot .price{font-family:var(--txt);font-weight:400;letter-spacing:-.04em;font-size:36px;color:var(--bone)}
+.pk .acts .btn{border-radius:9px}
 </style>
 </head>
 <body>
@@ -1072,7 +1084,10 @@ function home(){
  <section class="band"><div class="wrap">${secHead('Guía del perfume','Artículos',`<a class="link" href="#articulos">Ver todos los artículos ${icon.arrow}</a>`)}
  <div class="jr">${ARTS.map(artCard).join('')}</div></div></section>
 
- <section style="padding:0 0 clamp(64px,7vw,104px)"><div class="wrap"><div class="find rv"><h2>Encuentra tu<br><em>perfume ideal</em></h2><p>Cuéntanos qué te gusta, tu clima y la ocasión, y te recomendamos el perfume y el tamaño perfecto para ti.</p><a class="btn wa-l" data-wa="Hola, quisiera que me ayuden a encontrar mi perfume ideal." href="https://wa.me/${WA}" target="_blank" rel="noopener">Pedir asesoría ${icon.arrow}</a></div></div></section>`;
+ <section style="padding:0 0 clamp(64px,7vw,104px)"><div class="wrap"><div class="find rv"><h2>Encuentra tu<br><em>perfume ideal</em></h2><p>Cuéntanos qué te gusta, tu clima y la ocasión, y te recomendamos el perfume y el tamaño perfecto para ti.</p><a class="btn wa-l" data-wa="Hola, quisiera que me ayuden a encontrar mi perfume ideal." href="https://wa.me/${WA}" target="_blank" rel="noopener">Pedir asesoría ${icon.arrow}</a></div></div></section>
+
+ <section class="band alt"><div class="wrap">${secHead('¡Ahorra con nuestros packs!','Packs de <em>decants</em>',`<div class="tabs" id="pkTabs"><button aria-selected="true" data-g="H">Hombre</button><button aria-selected="false" data-g="M">Mujer</button></div><a class="link" href="#packs-hombre">Ver todos los packs ${icon.arrow}</a>`)}
+ <div class="packs" id="pkW">${PACKS.filter(k=>k.g==='H').slice(0,3).map(packCard).join('')}</div></div></section>`;
 }
 
 let st={};
@@ -1185,6 +1200,7 @@ function afterHome(){
  const wset=n=>{wi=(n+wl.length)%wl.length;wl.forEach((b,k)=>b.setAttribute('aria-selected',k===wi));wv.forEach((v,k)=>v.classList.toggle('on',k===wi));$('#w4cap').textContent=WHY4[wi].d;$('#why4').dataset.a=wi};
  const wauto=()=>{clearInterval(wt);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)wt=setInterval(()=>{if(!$('#why4'))return clearInterval(wt);if(!$('#why4').matches(':hover'))wset(wi+1)},5000)};
  wl.forEach((b,k)=>{b.onclick=()=>{wset(k);wauto()};b.onmouseenter=()=>wset(k)});wset(0);wauto();
+ $$('#pkTabs button').forEach(b=>b.onclick=()=>{$$('#pkTabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('#pkW').innerHTML=PACKS.filter(k=>k.g===b.dataset.g).slice(0,3).map(packCard).join('');reveal()});
  // gift builder
  const g={occ:GOCC[0],para:'H',fmt:'decant',sel:0};let sugs=[];
  const optOf=p=>g.fmt==='decant'?p.o.findIndex(o=>o.prem):0;
