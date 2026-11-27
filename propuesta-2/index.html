@@ -723,6 +723,70 @@ h1 em,h2 em,h2 em[style],.find h2 em{font-style:normal;color:var(--mut)!importan
 .toast{background:var(--bone);color:#101010;border-radius:12px}.toast button{color:var(--or7)}
 .wy{display:none}
 @media(max-width:760px){.tb-c{letter-spacing:.04em;font-size:10.5px;white-space:nowrap}}
+
+/* hero 2: image + text */
+.hero2{padding:18px 0 10px}
+.h2in{display:grid;grid-template-columns:1fr 1.05fr;gap:4vw;align-items:center;min-height:min(calc(100vh - 140px),680px)}
+.h2t h1{font-size:clamp(54px,6.6vw,112px);font-weight:400;letter-spacing:-.05em;line-height:.9;margin:26px 0 24px}
+.h2t h1 span{display:block;overflow:hidden;padding-bottom:.05em}
+.h2t h1 span i{display:inline-block;font-style:normal;transform:translateY(105%);animation:up 1.1s var(--ease) forwards}
+.h2t h1 span:nth-child(2) i{animation-delay:.12s;color:var(--mut)}
+.h2t p{font-size:18px;color:#b5afac;max-width:44ch;margin:0 0 34px}
+.h2t .row{display:flex;gap:10px;flex-wrap:wrap}
+.trust{list-style:none;margin:46px 0 0;padding:22px 0 0;display:flex;gap:40px;flex-wrap:wrap;box-shadow:0 -1px 0 #3D3A39}
+.trust li{font-size:13px;color:var(--mut)}
+.trust b{display:block;font-weight:400;font-size:30px;letter-spacing:-.04em;color:var(--bone);line-height:1.1}
+.h2v{position:relative;height:min(calc(100vh - 170px),640px);min-height:460px;border-radius:24px;overflow:hidden;background:radial-gradient(55% 45% at 50% 88%,rgba(238,96,24,.28),transparent 70%),radial-gradient(70% 60% at 50% 40%,#2c2826,#1D1A18 65%,#141211)}
+.h2v::before{content:"";position:absolute;left:50%;bottom:92px;width:62%;height:40px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%)}
+.h2v .sh-img img{left:50%;bottom:100px;height:68%;max-width:62%}
+.h2v .sh-bar{position:absolute;left:16px;right:16px;bottom:16px}
+.h2v .sh-bar>span{display:flex;flex-direction:column;gap:2px}
+.h2v .sh-bar .mono{color:#5a5553;font-size:10.5px}
+.h2v .sh-bar b{font-weight:400;font-size:20px;letter-spacing:-.03em}
+.h2v .sh-dots{position:absolute;top:18px;right:18px}
+@media(max-width:900px){.h2in{grid-template-columns:1fr;min-height:0;gap:24px;padding-top:10px}.h2v{order:-1;height:440px;min-height:0}.h2t h1{margin-top:18px}.trust{gap:26px}}
+/* why 4: list + one stage */
+.why4{display:grid;grid-template-columns:.85fr 1.15fr;gap:14px}
+.w4-list{display:flex;flex-direction:column;gap:8px}
+.w4i{position:relative;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center;text-align:left;padding:20px 22px;border-radius:16px;background:transparent;box-shadow:inset 0 0 0 1px #2a2725;overflow:hidden;transition:background .4s,box-shadow .4s}
+.w4i:hover{background:#161413}
+.w4i[aria-selected=true]{background:#1D1A18;box-shadow:inset 0 0 0 1px #3D3A39}
+.w4ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#161413;color:var(--mut);transition:background .4s,color .4s}
+.w4ic svg{width:26px;height:26px}
+.w4i[aria-selected=true] .w4ic{background:var(--or);color:#fff}
+.w4i b{display:block;font-weight:400;font-size:22px;letter-spacing:-.03em;line-height:1.1;color:#8A8380;transition:color .4s}
+.w4i[aria-selected=true] b{color:var(--bone)}
+.w4i small{display:block;font-size:13.5px;color:var(--mut);margin-top:4px}
+.w4p{position:absolute;left:22px;right:22px;bottom:0;height:2px;background:transparent}
+.w4p i{display:block;height:100%;width:0;background:var(--or)}
+.w4i[aria-selected=true] .w4p i{animation:prog 5s linear forwards}
+.why4:hover .w4i[aria-selected=true] .w4p i{animation-play-state:paused}
+@keyframes prog{to{width:100%}}
+.w4-stage{position:relative;border-radius:20px;background:#1D1A18;box-shadow:0 0 0 1px #2a2725;min-height:420px;overflow:hidden;display:flex;flex-direction:column}
+.w4-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 100%,rgba(238,96,24,.14),transparent 70%),linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:auto,40px 40px,40px 40px}
+.w4v{position:absolute;inset:0 0 86px;display:grid;place-items:center;padding:34px;opacity:0;transform:translateY(16px) scale(.98);transition:opacity .5s,transform .6s var(--ease);pointer-events:none}
+.w4v.on{opacity:1;transform:none;pointer-events:auto}
+.w4v .vis{background:none;box-shadow:none;width:100%;max-width:520px;min-height:0;padding:0}
+.w4v .vis.vials3{gap:10px}
+.w4v.on .vis.vials3 span{animation:pop2 .7s var(--ease) both}
+.w4v.on .vis.vials3 span:nth-child(2){animation-delay:.08s}.w4v.on .vis.vials3 span:nth-child(3){animation-delay:.16s}.w4v.on .vis.vials3 span:nth-child(4){animation-delay:.24s}.w4v.on .vis.vials3 span:nth-child(5){animation-delay:.32s}
+@keyframes pop2{from{opacity:0;transform:translateY(24px)}}
+.w4v .vis.chat{gap:10px}
+.w4v .vis.chat .m{font-size:16px;padding:14px 18px}
+.w4v.on .vis.chat .me{animation:pop2 .5s var(--ease) both}
+.w4v.on .vis.chat .ty{animation:show 1.6s steps(1) both}
+.w4v.on .vis.chat .us{animation:pop2 .6s 1.6s var(--ease) both}
+@keyframes show{0%{opacity:0}20%{opacity:1}99%{opacity:1}100%{opacity:0;height:0;padding:0;margin:0}}
+.w4v .vis.map{justify-content:center;gap:10px}
+.w4v .vis.map span{font-size:12px;padding:10px 14px}
+.w4v.on .vis.map span{animation:pop2 .5s var(--ease) both}
+.w4v .vis.checks{gap:14px}
+.w4v .vis.checks span{font-size:18px;letter-spacing:-.01em}
+.w4v .vis.checks b{width:30px;height:30px;font-size:15px}
+.w4v.on .vis.checks span{animation:pop2 .6s var(--ease) both}
+.w4v.on .vis.checks span:nth-child(2){animation-delay:.1s}.w4v.on .vis.checks span:nth-child(3){animation-delay:.2s}.w4v.on .vis.checks span:nth-child(4){animation-delay:.3s}
+.w4cap{position:relative;margin:auto 0 0;padding:22px 26px;font-size:16px;color:#cfcac7;box-shadow:0 -1px 0 #2a2725;min-height:86px}
+@media(max-width:900px){.why4{grid-template-columns:1fr}.w4-stage{min-height:380px;order:2}.w4i{padding:16px}.w4i b{font-size:19px}}
 </style>
 </head>
 <body>
@@ -938,22 +1002,24 @@ const GOCC=['Cumpleaños','Aniversario','Graduación','Detalle especial'];
 const GFAM={'Cumpleaños':['dulce','versatil'],'Aniversario':['dulce'],'Graduación':['fresco','versatil'],'Detalle especial':['versatil','fresco']};
 const showTxt=p=>[`${p.b}`,p.n,p.k==='decant'?`Decant desde ${soles(minP(p))}`:`Frasco sellado · ${soles(minP(p))}`];
 const searchIc='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+const WHY4=[
+ {t:'Decants premium',s:'De 2 ml al frasco premium',d:'Preparados desde el frasco original, en la medida justa para probar antes de comprar o para llevar contigo.',i:I2.drop},
+ {t:'Asesoría personalizada',s:'Te respondemos por WhatsApp',d:'Te ayudamos a elegir según tu gusto, tu clima y la ocasión, antes de que compres.',i:I2.chat},
+ {t:'Envíos a todo el Perú',s:'Coordinados a tu ciudad',d:'Coordinamos el envío a tu ciudad al confirmar tu pedido, con tu perfume bien protegido.',i:I2.truck},
+ {t:'Solo originales',s:'Lo que compras es lo que recibes',d:'Trabajamos solo frascos originales: nada de réplicas ni “inspirados”.',i:I2.gem}
+];
 function home(){
  const sp=pick(SHOW),t0=showTxt(sp[0]);
- return `<section class="wrap bento">
- <div class="b-a"><svg class="wm" viewBox="0 0 44 96" aria-hidden="true"><rect x="16" y="2" width="12" height="10" rx="2" fill="currentColor"/><rect x="13" y="12" width="18" height="7" fill="currentColor"/><rect x="3" y="21" width="38" height="72" rx="9" fill="none" stroke="currentColor" stroke-width="3"/></svg>
-  <span class="mono"><i class="dot"></i>Perfumería original · Perú</span>
-  <div><h1><span><i>Tu esencia,</i></span><span><i>tu poder.</i></span></h1><p>Perfumes 100% originales en frasco sellado y decants desde 2 ml. Envíos a todo el Perú y pedidos directos por WhatsApp.</p>
-  <div class="row"><a class="btn b-dark" href="#sellados-hombre">Ver perfumes sellados</a><a class="tlink" href="#decants-hombre">Explorar decants <span aria-hidden="true">›</span></a></div></div></div>
- <div class="b-b" id="show"><div class="sh-img">${sp.map((p,i)=>`<img class="${i?'':'on'}" src="${src(p)}" alt="${esc(full(p))}">`).join('')}</div>
-  <div class="sh-top"><span class="mono"><i class="dot"></i><span id="shK">Destacado</span></span><div class="sh-dots">${sp.map((p,i)=>`<button class="${i?'':'on'}" data-sh="${i}" aria-label="Ver ${esc(full(p))}"></button>`).join('')}</div></div>
-  <div class="sh-copy"><span class="mono" id="shB">${esc(t0[0])}</span><b id="shN">${esc(t0[1])}</b><small id="shP">${esc(t0[2])}</small></div>
-  <div class="sh-bar"><span id="shL">${esc(full(sp[0]))}</span><button class="btn b-dark sm" id="shGo" data-qv="${sp[0].id}">Ver producto</button></div></div>
- <div class="b-c"><div><span class="mono">Decants desde</span><b class="big">${soles(minDec)}</b></div><div class="vrow">${[2,3,5,10].map(ml=>`<span>${vessel({ml},.62)}<small>${ml} ml</small></span>`).join('')}<span>${vessel({prem:1},.62)}<small>Premium</small></span></div></div>
- <div class="b-d"><button class="srch" id="heroSearch">${searchIc}Busca un perfume o marca</button>
-  <div class="chips3"><a href="#sellados-hombre"><i class="dot"></i>Sellados</a><a href="#decants-hombre">Decants</a><a href="#ocasiones">Ocasiones</a></div>
-  <div class="d-two"><a class="btn b-bone sm" href="#tienda">Ver tienda</a><a class="btn b-dark2 sm wa-l" data-wa="Hola, quisiera asesoría para elegir un perfume." href="https://wa.me/${WA}" target="_blank" rel="noopener">Asesoría</a></div></div>
- </section>
+ return `<section class="hero2"><div class="wrap h2in">
+ <div class="h2t"><span class="mono"><i class="dot"></i>Perfumería original · Perú</span>
+  <h1><span><i>Tu esencia,</i></span><span><i>tu poder.</i></span></h1>
+  <p>Perfumes 100% originales en frasco sellado y decants desde 2 ml. Envíos a todo el Perú y pedidos directos por WhatsApp.</p>
+  <div class="row"><a class="btn b-bone" href="#sellados-hombre">Ver perfumes sellados ${icon.arrow}</a><a class="btn b-out" href="#decants-hombre">Explorar decants</a></div>
+  <ul class="trust"><li><b>${P.filter(p=>p.k==='sellado').length}</b>perfumes sellados</li><li><b>${decants.length}</b>fragancias en decant</li><li><b>${soles(minDec)}</b>decants desde</li></ul></div>
+ <div class="h2v" id="show"><div class="sh-img">${sp.map((p,i)=>`<img class="${i?'':'on'}" src="${src(p)}" alt="${esc(full(p))}">`).join('')}</div>
+  <div class="sh-bar"><span><span class="mono" id="shB">${esc(t0[0])}</span><b id="shN">${esc(t0[1])}</b></span><button class="btn b-dark sm" id="shGo" data-qv="${sp[0].id}">Ver producto</button></div>
+  <div class="sh-dots">${sp.map((p,i)=>`<button class="${i?'':'on'}" data-sh="${i}" aria-label="Ver ${esc(full(p))}"></button>`).join('')}</div></div>
+ </div></section>
 
  <section class="band"><div class="wrap">${secHead('Nuestras categorías','Encuentra tu <em>formato</em>',`<a class="link" href="#tienda">Ver toda la tienda ${icon.arrow}</a>`)}
  <div class="colc">
@@ -967,12 +1033,15 @@ function home(){
  <div id="r1w">${rail('r1',pick(['d0','d15','d14','d2','d28','d72','d66','d73','d43','d60']),1)}</div>
  <div class="sec-f">${railNav('r1')}<a class="link" href="#decants-hombre">Ver todos los decants ${icon.arrow}</a></div></div></section>
 
- <section class="band"><div class="wrap">${secHead('Perfumes Top Originales','Por qué <em>elegirnos</em>')}<div class="why3">
-  <div class="w3 rv"><div class="vis vials3">${[2,3,5,10].map(ml=>`<span>${vessel({ml},1)}<small>${ml} ml</small></span>`).join('')}<span>${vessel({prem:1},1)}<small>Premium</small></span></div><h3>Decants premium</h3><p>Preparados desde el frasco original, en la medida justa para probar antes de comprar o para llevar contigo.</p></div>
-  <div class="w3 rv"><div class="vis chat"><p class="m me">Busco algo dulce para salir de noche.</p><p class="m us">Te recomendamos Stronger With You Intensely. Pruébalo primero en 5 ml.</p><p class="ty" aria-hidden="true"><i></i><i></i><i></i></p></div><h3>Asesoría personalizada</h3><p>Te ayudamos a elegir por WhatsApp según tu gusto, tu clima y la ocasión.</p></div>
-  <div class="w3 rv"><div class="vis map" id="cities">${['Lima','Arequipa','Trujillo','Cusco','Piura','Chiclayo','Huancayo','Iquitos','Tacna','Puno'].map((c,i)=>`<span class="${i?'':'on'}"><i></i>${c}</span>`).join('')}</div><h3>Envíos a todo el Perú</h3><p>Coordinamos el envío a tu ciudad al confirmar tu pedido.</p></div>
-  <div class="w3 rv"><div class="vis checks"><span><b>✓</b>Frascos originales y sellados</span><span><b>✓</b>Decants preparados desde el frasco original</span><span><b>✓</b>Sin réplicas ni “inspirados”</span><span><b>✓</b>Stock confirmado antes de pagar</span></div><h3>Solo originales</h3><p>Lo que compras es exactamente lo que recibes.</p></div>
- </div></div></section>
+ <section class="band"><div class="wrap">${secHead('Perfumes Top Originales','Por qué <em>elegirnos</em>')}<div class="why4" id="why4">
+  <div class="w4-list">${WHY4.map((w,i)=>`<button class="w4i" data-w="${i}" aria-selected="${!i}"><span class="w4ic">${w.i}</span><span><b>${w.t}</b><small>${w.s}</small></span><span class="w4p"><i></i></span></button>`).join('')}</div>
+  <div class="w4-stage">
+   <div class="w4v on" data-v="0"><div class="vis vials3">${[2,3,5,10].map(ml=>`<span>${vessel({ml},1.5)}<small>${ml} ml</small></span>`).join('')}<span>${vessel({prem:1},1.5)}<small>Premium</small></span></div></div>
+   <div class="w4v" data-v="1"><div class="vis chat"><p class="m me">Busco algo dulce para salir de noche.</p><p class="ty" aria-hidden="true"><i></i><i></i><i></i></p><p class="m us">Te recomendamos Stronger With You Intensely. Pruébalo primero en 5 ml.</p></div></div>
+   <div class="w4v" data-v="2"><div class="vis map" id="cities">${['Lima','Arequipa','Trujillo','Cusco','Piura','Chiclayo','Huancayo','Iquitos','Tacna','Puno','Ica','Cajamarca'].map((c,i)=>`<span class="${i?'':'on'}"><i></i>${c}</span>`).join('')}</div></div>
+   <div class="w4v" data-v="3"><div class="vis checks"><span><b>✓</b>Frascos originales y sellados</span><span><b>✓</b>Decants preparados desde el frasco original</span><span><b>✓</b>Sin réplicas ni “inspirados”</span><span><b>✓</b>Stock confirmado antes de pagar</span></div></div>
+   <p class="w4cap" id="w4cap">${WHY4[0].d}</p>
+  </div></div></div></div></section>
 
  <section class="band alt"><div class="wrap">${secHead('Para ella','Decants femeninos',`<a class="link" href="#decants-mujer">Ver todo ${icon.arrow}</a>`)}
  <div id="r2w">${rail('r2',P.filter(p=>p.k==='decant'&&p.u).slice(0,10))}</div><div class="sec-f">${railNav('r2')}</div></div></section>
@@ -1102,16 +1171,20 @@ addEventListener('hashchange',()=>{closeAll();route();scrollTo({top:0,behavior:'
 
 function afterHome(){
  const sp=pick(SHOW),imgs=$$('#show .sh-img img'),dots=$$('#show .sh-dots button');let i=0;
- const go=n=>{i=(n+sp.length)%sp.length;const p=sp[i],t=showTxt(p);imgs.forEach((im,k)=>im.classList.toggle('on',k===i));dots.forEach((d,k)=>d.classList.toggle('on',k===i));$('#shB').textContent=t[0];$('#shN').textContent=t[1];$('#shP').textContent=t[2];$('#shL').textContent=full(p);$('#shGo').dataset.qv=p.id;$('#shK').textContent=p.k==='decant'?'Decant destacado':'Sellado destacado'};
+ const go=n=>{i=(n+sp.length)%sp.length;const p=sp[i],t=showTxt(p);imgs.forEach((im,k)=>im.classList.toggle('on',k===i));dots.forEach((d,k)=>d.classList.toggle('on',k===i));$('#shB').textContent=t[0]+' · '+(p.k==='decant'?'decant desde '+soles(minP(p)):'sellado '+soles(minP(p)));$('#shN').textContent=t[1];$('#shGo').dataset.qv=p.id};
  go(0);
  const auto=()=>{clearInterval(stTimer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)stTimer=setInterval(()=>{if(!$('#show'))return clearInterval(stTimer);go(i+1)},5200)};auto();
  dots.forEach((d,k)=>d.onclick=()=>{go(k);auto()});
- $('#heroSearch').onclick=()=>$('#openSearch').click();
  const tabs=(sel,wrap,id,fn,ranked)=>$$(sel+' button').forEach(b=>b.onclick=()=>{$$(sel+' button').forEach(x=>x.setAttribute('aria-selected',x===b));$(wrap).innerHTML=rail(id,fn(b),ranked);reveal()});
  tabs('#decTabs','#r1w','r1',b=>b.dataset.t==='disenador'?pick(['d0','d15','d14','d2','d28','d72','d66','d73','d43','d60']):pick(['d13','d25','d18','d49','d76','d48','d24','d42','d38','d58']),1);
  tabs('#selTabs','#r3w','r3',b=>b.dataset.g==='H'?pick(['s95','s99','s85','s128','s102','s100','s185','s183','s175','s159']):pick(['s262','s265','s232','s235','s254','s261','s249','s230','s228','s236']));
  // cities light up one by one
  const cs=$$('#cities span');let ci=0;const ct=setInterval(()=>{if(!$('#cities'))return clearInterval(ct);cs.forEach((c,k)=>c.classList.toggle('on',k===ci));ci=(ci+1)%cs.length},1400);
+ // why: one stage, auto tour
+ const wl=$$('#why4 .w4i'),wv=$$('#why4 .w4v');let wi=0,wt;
+ const wset=n=>{wi=(n+wl.length)%wl.length;wl.forEach((b,k)=>b.setAttribute('aria-selected',k===wi));wv.forEach((v,k)=>v.classList.toggle('on',k===wi));$('#w4cap').textContent=WHY4[wi].d;$('#why4').dataset.a=wi};
+ const wauto=()=>{clearInterval(wt);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)wt=setInterval(()=>{if(!$('#why4'))return clearInterval(wt);if(!$('#why4').matches(':hover'))wset(wi+1)},5000)};
+ wl.forEach((b,k)=>{b.onclick=()=>{wset(k);wauto()};b.onmouseenter=()=>wset(k)});wset(0);wauto();
  // gift builder
  const g={occ:GOCC[0],para:'H',fmt:'decant',sel:0};let sugs=[];
  const optOf=p=>g.fmt==='decant'?p.o.findIndex(o=>o.prem):0;
