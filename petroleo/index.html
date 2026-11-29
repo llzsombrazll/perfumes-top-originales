@@ -875,7 +875,7 @@ const heroText=s=>`<span class="k">${esc(s.k)}</span><h1>${esc(s.t[0])}<br><em>$
 const slideText=s=>`<div><span class="k">${esc(s.k)}</span><h1>${esc(s.t[0])}<br><em>${esc(s.t[1])}</em></h1><p>${esc(s.d)}</p><div class="row"><a class="btn b-gold" href="${s.b[0]}" ${s.b[0].startsWith('http')?'target="_blank" rel="noopener"':''}>${esc(s.b[1])} ${icon.arrow}</a><a class="play wa-l" data-wa="Hola, quisiera asesoría para elegir un perfume." href="https://wa.me/${WA}" target="_blank" rel="noopener"><span class="circ">${icon.wa}</span>Asesoría por WhatsApp</a></div></div>`;
 const colCard=(h,t,sub,id,bg)=>`<a class="cc rv" href="#${h}" style="--bgc:${bg}"><img src="${src(byId[id])}" alt="" loading="lazy"><div class="row"><div><h3>${t}</h3><small>${sub}</small></div><span class="circ">${icon.arrow}</span></div></a>`;
 const secHead=(k,t,right)=>`<div class="sec-h"><div><span class="k">${k}</span><h2>${t}</h2></div>${right?`<div class="sec-r">${right}</div>`:''}</div>`;
-const TESTI=[["t1", "video", "Video de cliente", "Decant de Creed Aventus"], ["t2", "foto", "Foto de cliente", "Pack Noche"], ["t3", "video", "Unboxing", "Dior Sauvage Elixir"], ["t4", "foto", "Foto de cliente", "Decants de 5 ml"], ["t5", "video", "Video de cliente", "Frasco premium 10 ml"], ["t6", "foto", "Foto de cliente", "Perfume sellado"]];
+const TESTI=[["t1", "foto", "Foto de cliente", "Decant de Creed Aventus"], ["t2", "foto", "Foto de cliente", "Pack Noche"], ["t3", "foto", "Foto de cliente", "Dior Sauvage Elixir"], ["t4", "foto", "Foto de cliente", "Decants de 5 ml"], ["t5", "foto", "Foto de cliente", "Frasco premium 10 ml"], ["t6", "foto", "Foto de cliente", "Perfume sellado"]];
 const WHY4=[
  {t:'Decants premium',s:'De 2 ml al frasco premium',d:'Preparados desde el frasco original, en la medida justa para probar antes de comprar o para llevar contigo.',i:I2.drop},
  {t:'Asesoría personalizada',s:'Te respondemos por WhatsApp',d:'Te ayudamos a elegir según tu gusto, tu clima y la ocasión, antes de que compres.',i:I2.chat},
@@ -906,9 +906,14 @@ function home(){
   ${colCard('ocasiones','Ocasiones','Noche · Oficina · Verano · Gala','d25','linear-gradient(160deg,#3f5a46,#16261b)')}
  </div></div></section>
 
- <section class="band alt"><div class="wrap">${secHead('Lo más pedido','Decants masculinos',`<div class="tabs" id="decTabs"><button aria-selected="true" data-t="disenador">De diseñador</button><button aria-selected="false" data-t="exclusivo">Exclusivos</button></div>`)}
+ <section class="band alt"><div class="wrap">${secHead('Frasco completo','Perfumes sellados',`<div class="tabs" id="selTabs"><button aria-selected="true" data-g="H">Hombre</button><button aria-selected="false" data-g="M">Mujer</button></div>`)}
+ <div id="r3w">${rail('r3',pick(['s95','s99','s85','s128','s102','s100','s185','s183','s175','s159']))}</div>
+ <div class="sec-f">${railNav('r3')}<a class="link" href="#sellados-hombre">Ver todos los sellados ${icon.arrow}</a></div></div></section>
+ <section class="band"><div class="wrap">${secHead('Lo más pedido','Decants masculinos',`<div class="tabs" id="decTabs"><button aria-selected="true" data-t="disenador">De diseñador</button><button aria-selected="false" data-t="exclusivo">Exclusivos</button></div>`)}
  <div id="r1w">${rail('r1',pick(['d0','d15','d14','d2','d28','d72','d66','d73','d43','d60']),1)}</div>
  <div class="sec-f">${railNav('r1')}<a class="link" href="#decants-hombre">Ver todos los decants ${icon.arrow}</a></div></div></section>
+ <section class="band alt"><div class="wrap">${secHead('Para ella','Decants femeninos',`<a class="link" href="#decants-mujer">Ver todo ${icon.arrow}</a>`)}
+ <div id="r2w">${rail('r2',P.filter(p=>p.k==='decant'&&p.u).slice(0,10))}</div><div class="sec-f">${railNav('r2')}</div></div></section>
 
  <section class="sig"><div class="wrap"><div><span class="k">La colección sellada</span><h2>Perfumes<br><em>sellados</em></h2><p>Originales. Intensos. Inolvidables.<br>Frasco completo de diseñador y de nicho.</p><a class="btn b-gold" href="#sellados-hombre">Ver la colección ${icon.arrow}</a></div>
  ${stage(`<img class="hb on" src="${src(byId.s99)}" alt="Dior Sauvage Elixir" loading="lazy">`)}</div></section>
@@ -923,16 +928,13 @@ function home(){
    <p class="w4cap" id="w4cap"><b>${WHY4[0].t}</b>${WHY4[0].d}</p>
   </div></div></div></section>
 
- <section class="band"><div class="wrap">${secHead('Para ella','Decants femeninos',`<a class="link" href="#decants-mujer">Ver todo ${icon.arrow}</a>`)}
- <div id="r2w">${rail('r2',P.filter(p=>p.k==='decant'&&p.u).slice(0,10))}</div><div class="sec-f">${railNav('r2')}</div></div></section>
 
- <section class="band alt"><div class="wrap">${secHead('Frasco completo','Perfumes sellados',`<div class="tabs" id="selTabs"><button aria-selected="true" data-g="H">Hombre</button><button aria-selected="false" data-g="M">Mujer</button></div>`)}
- <div id="r3w">${rail('r3',pick(['s95','s99','s85','s128','s102','s100','s185','s183','s175','s159']))}</div>
- <div class="sec-f">${railNav('r3')}<a class="link" href="#sellados-hombre">Ver todos los sellados ${icon.arrow}</a></div></div></section>
+
+
 
  <section class="band"><div class="wrap">${secHead('Nuestros clientes','Lo que <em>dicen de nosotros</em>',`<a class="link" href="https://www.instagram.com/perfumes.top.originales/" target="_blank" rel="noopener">Ver más en Instagram ${icon.arrow}</a>`)}</div>
  <div class="testi" aria-label="Testimonios de clientes"><div class="tt">${[...TESTI,...TESTI].map((t,i)=>`<figure class="tc ${t[0]}" ${i>=TESTI.length?'aria-hidden="true"':''} style="margin-left:0;margin-right:0;margin-bottom:0"><span class="ty2">${t[1]==='video'?'Video':'Foto'}</span>${t[1]==='video'?`<span class="play2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span>`:`<svg class="cam" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.3"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="4"/><path d="M8 6l2-3h4l2 3"/></svg>`}<figcaption><span class="stars">★★★★★</span><b>${t[2]}</b><small>${t[3]}</small></figcaption></figure>`).join('')}</div></div>
- <div class="wrap"><p class="testi-note">Espacios listos para las fotos y videos reales de tus clientes.</p>
+ <div class="wrap"><p class="testi-note">Espacios listos para las fotos reales de tus clientes.</p>
  <div class="svc" style="margin-top:18px"><div>${I2.chat}<p style="margin:0"><b>Soporte</b><span>Atención y consultas por WhatsApp.</span></p></div><div>${I2.truck}<p style="margin:0"><b>Envíos</b><span>Coordinados a tu ciudad en todo el Perú.</span></p></div><div>${I2.drop}<p style="margin:0"><b>Ahorra dinero</b><span>Prueba perfumes de lujo desde ${soles(minDec)}.</span></p></div></div></div></section>
 
  <div class="mq" aria-label="Marcas"><div class="mq-t">${[...brandsAll,...brandsAll].map((b,i)=>`<a href="#marca-${slug(b)}" ${i>=brandsAll.length?'aria-hidden="true" tabindex="-1"':''}>${esc(b)}</a><i></i>`).join('')}</div></div>
