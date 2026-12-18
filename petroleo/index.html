@@ -664,6 +664,13 @@ body{font-weight:400;letter-spacing:-.005em}
 @media(max-width:900px){.hero2 .bgi{inset:0 0 40% 0;background-size:cover;background-position:82% 70%}.hero2::after{background:linear-gradient(180deg,rgba(7,22,27,0) 0%,rgba(7,22,27,0) 30%,rgba(7,22,27,.85) 58%,#071a1f 66%)}.hero2 .wrap{padding-block:300px 96px}.tb-c{font-size:10px;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 @media(max-width:600px){.hero2 .bgi{background-position:86% 75%}.h2t h1{font-size:44px}}
 @media(max-width:900px){.hero2 .bgi{inset:0 0 auto 0;height:360px;background-position:86% 80%}.hero2::after{background:linear-gradient(180deg,rgba(7,22,27,0) 0,rgba(7,22,27,0) 260px,#071a1f 360px)}.hero2 .wrap{padding-block:330px 96px}}
+.ph::after{display:none}
+.cc{color:var(--ink)}
+.cc::after{display:none}
+.cc small{color:var(--mut)}
+.cc img{filter:drop-shadow(0 14px 14px rgba(18,36,42,.18))}
+.cc .circ{box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+.cc:hover .circ{background:var(--ink);color:#fff}
 
 </style>
 </head>
@@ -764,10 +771,10 @@ const famName={dulce:'Dulce',fresco:'Fresco',versatil:'Versátil'};
 const concGroup=p=>{const c=(p.c||p.n);if(/Set|Mini/i.test(p.n))return'Sets';if(/Toilette|EDT/i.test(c))return'Eau de Toilette';if(/Elixir/i.test(c))return'Elixir';if(/Extrait/i.test(c))return'Extrait';if(/Eau de Parfum|EDP/i.test(c))return'Eau de Parfum';if(/Parfum|Intense|Concentr/i.test(c))return'Parfum';return'Otros'};
 const isNight=p=>p.f==='dulce'||/Parfum|Elixir|Extrait/.test(p.c||p.n)&&p.f!=='fresco';
 const OCC=[
- {id:'noche',t:'Noche y citas',d:'Dulces e intensos, con estela para que te recuerden.',f:isNight},
- {id:'oficina',t:'Oficina y día',d:'Versátiles y limpios, elegantes sin invadir.',f:p=>p.f==='versatil'||(p.f==='fresco'&&!/Elixir|Extrait/.test(p.n))},
- {id:'verano',t:'Verano y calor',d:'Cítricos y acuáticos que se sienten frescos al sol.',f:p=>p.f==='fresco'},
- {id:'gala',t:'Eventos y gala',d:'Nicho y concentraciones altas para fechas que importan.',f:p=>p.t==='exclusivo'||/Elixir|Extrait|Le Parfum|^Parfum$/.test(p.c||p.n)}
+ {id:'diario',t:'Uso diario y oficina',d:'Versátiles y limpios, elegantes sin invadir.',f:p=>p.k==='sellado'&&(p.f==='versatil'||(p.f==='fresco'&&!/Elixir|Extrait/.test(p.n)))},
+ {id:'noche',t:'Noches y citas',d:'Dulces e intensos, con estela para que te recuerden.',f:p=>p.k==='sellado'&&isNight(p)},
+ {id:'verano',t:'Verano y días cálidos',d:'Cítricos y acuáticos que se sienten frescos al sol.',f:p=>p.k==='sellado'&&p.f==='fresco'},
+ {id:'invierno',t:'Invierno y días fríos',d:'Cálidos, especiados y envolventes para el frío.',f:p=>p.k==='sellado'&&(p.f==='dulce'||/Elixir|Extrait|Intense|Parfum/.test(p.c||p.n))&&p.f!=='fresco'}
 ];
 const decants=P.filter(p=>p.k==='decant');
 const PACKS=[
@@ -784,13 +791,13 @@ const SEC={
  'sellados':{t:'Perfumes sellados',d:'Frascos originales, nuevos y sellados. Precio final en soles; confirmamos stock por WhatsApp.',base:p=>p.k==='sellado',tabs:[['hombre','Hombre',p=>p.g==='H'],['mujer','Mujer',p=>p.g==='M']]},
  'decants-hombre':{t:'Decants masculinos',d:'Tus perfumes favoritos en atomizador de 2, 3, 5 o 10 ml, o en frasco premium de 10 ml.',base:p=>p.k==='decant'&&p.g==='H',tabs:[['disenador','De diseñador',p=>p.t==='disenador'],['exclusivos','Exclusivos',p=>p.t==='exclusivo'],['arabes','Árabes',p=>p.t==='arabe']]},
  'decants-mujer':{t:'Decants femeninos',d:'Fragancias unisex de perfumería exclusiva que brillan en ella. Pide cualquier otro decant por WhatsApp.',base:p=>p.k==='decant'&&(p.g==='M'||p.u),tabs:[['disenador','De diseñador',p=>p.t==='disenador'],['exclusivos','Exclusivos',p=>p.t==='exclusivo'],['arabes','Árabes',p=>p.t==='arabe']]},
- 'ocasiones':{t:'Perfumes para ocasiones',d:'Elegimos por ti según el momento: noche, oficina, verano o una gran celebración.',base:()=>true,tabs:OCC.map(o=>[o.id,o.t,o.f])}
+ 'ocasiones':{t:'Perfumes para ocasiones',d:'Elegimos por ti según el momento: día a día, noche, verano o invierno. Solo perfumes sellados.',base:p=>p.k==='sellado',tabs:OCC.map(o=>[o.id,o.t,o.f])}
 };
 const MENU=[
  {t:'Inicio',h:'inicio'},
  {t:'Perfumes sellados',h:'sellados',d:'Frascos 100% originales, nuevos y sellados.',links:[['sellados-hombre','Hombre'],['sellados-mujer','Mujer']],feat:'s85'},
- {t:'Decants masculinos',h:'decants-hombre',d:'Prueba antes de comprar el frasco completo, desde 2 ml.',links:[['decants-hombre-disenador','Decants de diseñador'],['decants-hombre-exclusivos','Decants exclusivos'],['decants-hombre-arabes','Decants árabes'],['packs-hombre','Packs de decants']],feat:'d13'},
- {t:'Decants femeninos',h:'decants-mujer',d:'Fragancias unisex de nicho en formato decant.',links:[['decants-mujer-disenador','Decants de diseñador'],['decants-mujer-exclusivos','Decants exclusivos'],['decants-mujer-arabes','Decants árabes'],['packs-mujer','Packs de decants']],feat:'d18'},
+ {t:'Decants masculinos',h:'decants-hombre',d:'Prueba antes de comprar el frasco completo, desde 2 ml.',links:[['decants-hombre-disenador','Decants de diseñador'],['decants-hombre-exclusivos','Decants exclusivos'],['packs-hombre','Packs de decants']],feat:'d13'},
+ {t:'Decants femeninos',h:'decants-mujer',d:'Fragancias unisex de nicho en formato decant.',links:[['decants-mujer-disenador','Decants de diseñador'],['decants-mujer-exclusivos','Decants exclusivos'],['packs-mujer','Packs de decants']],feat:'d18'},
  {t:'Ocasiones',h:'ocasiones',d:'El perfume correcto para cada momento.',links:OCC.map(o=>['ocasiones-'+o.id,o.t]),feat:'s99'},
  {t:'Artículos',h:'articulos'},
  {t:'Contacto',h:'contacto'}
@@ -829,7 +836,7 @@ function card(p,rank){
 }
 function packCard(k){
  return `<article class="pk rv"><div class="pk-imgs">${k.its.map(x=>`<div class="ph">${pic(x.p)}</div>`).join('')}</div>
- <div class="pk-b"><span class="cline">3 decants de 5 ml</span><h3>${esc(k.t)}</h3><p class="muted" style="margin:0;font-size:13.5px">${esc(k.d)}</p><ul>${k.its.map(x=>`<li><span>${esc(full(x.p))}</span><span class="price">${soles(x.o.p)}</span></li>`).join('')}</ul>
+ <div class="pk-b"><span class="cline">3 decants de 5 ml</span><h3>${esc(k.t)}</h3><ul>${k.its.map(x=>`<li><span>${esc(full(x.p))}</span><span class="price">${soles(x.o.p)}</span></li>`).join('')}</ul>
  <div class="tot"><span class="meta">Total por separado</span><span class="price">${soles(k.price)}</span></div>
  <div class="acts"><button class="btn b-out" data-addpk="${k.id}">${icon.bag}<span>Añadir pack</span><span class="ok">${icon.check}</span></button><a class="btn b-gold" data-buypk="${k.id}" href="https://wa.me/${WA}" target="_blank" rel="noopener">${icon.wa}<span>Comprar ahora</span></a></div></div></article>`;
 }
@@ -900,10 +907,10 @@ function home(){
 
  <section class="band" id="cats"><div class="wrap">${secHead('Nuestras categorías','Encuentra tu <em style="color:var(--br3)">formato</em>',`<a class="link" href="#tienda">Ver toda la tienda ${icon.arrow}</a>`)}
  <div class="colc">
-  ${colCard('decants-hombre','Decants masculinos','Diseñador · Exclusivos · Árabes','d15','linear-gradient(160deg,#245a5f,#0b2026)')}
-  ${colCard('decants-mujer','Decants femeninos','Diseñador · Exclusivos · Árabes','d18','linear-gradient(160deg,#4a5a6e,#1a2433)')}
-  ${colCard('sellados-hombre','Perfumes sellados','Hombre · Mujer','s85','linear-gradient(160deg,#8c5f37,#3a2415)')}
-  ${colCard('ocasiones','Ocasiones','Noche · Oficina · Verano · Gala','d25','linear-gradient(160deg,#3f5a46,#16261b)')}
+  ${colCard('sellados-hombre','Perfumes sellados','Hombre · Mujer','s85','linear-gradient(160deg,#f4ece1,#e6d8c4)')}
+  ${colCard('decants-hombre','Decants masculinos','Diseñador · Exclusivos','d15','linear-gradient(160deg,#e9eef0,#d3dfe1)')}
+  ${colCard('decants-mujer','Decants femeninos','Diseñador · Exclusivos','d18','linear-gradient(160deg,#f5e9ea,#e8d3d6)')}
+  ${colCard('ocasiones','Ocasiones','Diario · Noche · Verano · Invierno','s128','linear-gradient(160deg,#eef0e6,#dde2cf)')}
  </div></div></section>
 
  <section class="band alt"><div class="wrap">${secHead('Frasco completo','Perfumes sellados',`<div class="tabs" id="selTabs"><button aria-selected="true" data-g="H">Hombre</button><button aria-selected="false" data-g="M">Mujer</button></div>`)}
@@ -1080,7 +1087,7 @@ function quick(id){
  const p=byId[id];let sel=chosen[id]??(p.k==='decant'?2:0),q=1;sel=Math.min(sel,p.o.length-1);
  const draw=()=>{const o=p.o[sel];$('#mdPrice').textContent=soles(o.p*q);$('#mdQ').textContent=q;$('#mdL').textContent=p.k==='decant'?(o.prem?'10 ml en frasco premium':`${o.l} en atomizador`):o.l;$$('#mdSz button').forEach((b,i)=>b.setAttribute('aria-pressed',i===sel))};
  openMd(`<div class="md-img"><div class="ph">${pic(p,false)}</div></div><div class="md-b"><span class="cline">${esc(p.b)}</span><h2>${esc(p.n)}</h2>
- <ul class="notes"><li>${p.k==='decant'?'Decant de perfume original':'Perfume original sellado'}${p.u?' · Unisex':''}</li><li>Familia ${famName[p.f].toLowerCase()}${p.c?' · '+esc(p.c):''}</li><li>Envíos a todo el Perú · stock por confirmar</li></ul>
+ <ul class="notes"><li>${p.k==='decant'?'Decant de perfume original':'Perfume original sellado'}${p.u?' · Unisex':''}</li><li>Envíos a todo el Perú · stock por confirmar</li></ul>
  ${p.o.length>1?`<div><span class="k">Elige tu medida</span><div class="sz" id="mdSz" style="margin-top:10px">${p.o.map((x,i)=>`<button data-i="${i}">${optLabel(x)}</button>`).join('')}</div></div>`:''}
  <div class="vbig"><div><span class="price" id="mdPrice"></span><br><span class="meta" id="mdL"></span></div></div>
  <div style="display:flex;align-items:center;gap:14px"><span class="meta">Cantidad</span><div class="qty"><button id="qm" aria-label="Menos">−</button><span id="mdQ">1</span><button id="qp" aria-label="Más">+</button></div></div>
